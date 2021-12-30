@@ -51,7 +51,20 @@ Also, check out [quill-pg](https://github.com/mdedetrich/quill-pg) by Matthew de
 
 ## How do you get a min and max of a column on a single table with Quill
 
-In order to do something like this:
+Normally you can do this with a query like this:
+
+```scala
+case class Person(name: String, age: Int)
+
+run { 
+  query[Person].groupBy(p => p.name).map { 
+    case (_, names) => 
+      (names.map(_.age).min, names.map(_.age).max) 
+    }  
+  }
+```
+
+If you want to use infixes, in order to do something like this:
 ```sql
 SELECT MIN(id), MAX(id) FROM foo;
 ```
